@@ -1,0 +1,27 @@
+CREATE TABLE reader(
+    reader_id INT PRIMARY KEY,
+    fullname VARCHAR(100),
+    phone_num VARCHAR(12)
+);
+CREATE TABLE loan(
+    loan_id INT PRIMARY KEY,
+    reader_id INT,
+    FOREIGN KEY(reader_id) REFERENCES reader(reader_id),
+    ISBN_book VARCHAR(20),  FOREIGN KEY (ISBN_book) REFERENCES book(ISBN_book),
+    issue_day DATE,
+    planned_return_day DATE,
+    actual_return_day DATE NULL
+);
+CREATE TABLE book(
+    ISBN_book VARCHAR(20) PRIMARY KEY,
+    name_book VARCHAR(200),
+    bday INT
+);
+CREATE TABLE authorship(
+    ISBN_book VARCHAR(200),FOREIGN KEY (ISBN_book) REFERENCES book(ISBN_book),
+    author_id INT,FOREIGN KEY (author_id) REFERENCES author(author_id)
+);
+CREATE TABLE author(
+    author_id INT PRIMARY KEY,
+    fullname VARCHAR(200)
+)
